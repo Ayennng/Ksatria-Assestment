@@ -94,8 +94,8 @@ function bindAppControls() {
     if (button) selectLayout(button.dataset.layout);
   });
 
-  // Keyboard shortcuts 1–4 map to the four layouts.
-  const keys = { 1: 'table', 2: 'sphere', 3: 'helix', 4: 'grid' };
+  // Keyboard shortcuts 1–5 map to the layouts.
+  const keys = { 1: 'table', 2: 'sphere', 3: 'helix', 4: 'grid', 5: 'pyramid' };
   document.addEventListener('keydown', (event) => {
     if (keys[event.key] && !event.target.closest('input, textarea')) selectLayout(keys[event.key]);
     if (event.key === 'Escape') $('detail').hidden = true;

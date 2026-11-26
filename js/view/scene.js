@@ -141,9 +141,10 @@ export class PeopleScene {
 }
 
 /** Converts a plain layout target into an Object3D carrying position + rotation. */
-function toObject3D({ position, lookAt }) {
+function toObject3D({ position, lookAt, up }) {
   const object = new THREE.Object3D();
   object.position.set(position.x, position.y, position.z);
+  if (up) object.up.set(up.x, up.y, up.z);
   if (lookAt) object.lookAt(lookAt.x, lookAt.y, lookAt.z);
   return object;
 }
